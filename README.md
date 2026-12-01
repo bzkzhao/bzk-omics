@@ -69,3 +69,19 @@ rebuild from an empty cache downloads the deposits and takes considerably longer
 ```sh
 .venv/bin/python -m pytest
 ```
+
+## Version
+
+**v0.1** (`0.1.0`)
+
+- Four curation records (PXD018299, PXD026748 diGly and shotgun, PXD055843) rebuild into one graph
+  of 4,195 site observations and 4,768 protein-group observations, with 48 rows recorded as
+  refusals.
+- Ingests MaxQuant site and protein-group tables. PXD055843's supplementary spreadsheet has no
+  adapter yet, so a full rebuild reports one deposit as not ingested and exits 1.
+- Differential analysis runs Welch t with Benjamini–Hochberg FDR, Perseus-style S0, ANOVA with
+  Tukey HSD, and downshifted-normal imputation, each recorded on the result it produced.
+- Published claims for PXD018299 and PXD026748 are traced stage by stage through the pipeline, and
+  the PXD032267 gate runs against its registered parameters.
+- Read-only local interface: a Streamlit app with three panels (site provenance, gene symbols,
+  differential results) and no export.
