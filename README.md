@@ -8,6 +8,31 @@ experimental design.
 
 The repo link will be refurbished to **https://github.com/bzkzhao/exputeUb** on 1st January, 2027.
 
+## Architecture and Offerings
+
+```
+PRIDE ──► raw store ──► adapters ──► resolver ──► graph store ◄── curation records
+          (SHA-256)     (MaxQuant,   (UniProt     (Kùzu + DuckDB)
+                         Perseus)     pins)              │
+                                                         ├──► statistics ──► results
+                                                         └──► read layer ──► Streamlit UI
+```
+
+The graph is derived, not authoritative: `bzk.rebuild` drops it and regenerates it from the raw
+store and the committed curation records. Those records are the only input that cannot be
+recomputed.
+
+| Stage | Module | Offers |
+|---|---|---|
+| Retrieval | `bzk/sources`, `bzk/provenance` | Fetches PRIDE deposits into a content-addressed store, so every curation record cites exactly the bytes it was built from |
+| Ingestion | `bzk/adapters` | Adapters for MaxQuant GlyGly site tables, MaxQuant `proteinGroups.txt` and Perseus output. They emit measured values and nulls, and record rows that can't be ingested as refusals rather than dropping them |
+| Resolution | `bzk/resolve` | Pins each UniProt accession to a sequence version and validates site positions against it, isoforms included. `bzk.drift` re-checks the pinned archive |
+| Curation | `bzk/curation` | Loads the records of experimental design, sample roles and contrasts, so the human judgement behind each result is explicit |
+| Storage | `bzk/ontology`, `bzk/quant` | A Kùzu evidence graph with schema invariants checked on write, and quantitative values in DuckDB. Modifier identity stays ambiguous until evidence resolves it |
+| Statistics | `bzk/stats`, `bzk/analysis` | Pluggable tests: Welch t with Benjamini–Hochberg FDR, Perseus-style S0, ANOVA with Tukey HSD, and downshifted-normal imputation. Every result records the test, quantity, imputation and seed that produced it |
+| Reproduction | `bzk/sources/pxd*` | Traces each published claim for PXD018299 and PXD026748 to the pipeline stage that keeps or loses it, and runs the PXD032267 gate against its registered parameters |
+| Read layer and UI | `bzk/query`, `bzk/ui` | Queries return every number with its candidate set, assignment confidence and provenance, and say explicitly when a value is absent. A local Streamlit app shows site provenance, gene symbols, and differential results with their refusals and imputation state |
+
 ## Install
 
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
