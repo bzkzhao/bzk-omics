@@ -1,0 +1,89 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC — the incomplete twin of curation_synthetic_loadable.json, and the refusal path's home now that data/curation/curation_PXD018299.json is complete. Both titles are null and both are marked `pending`, so the loader's two layers have something to refuse and tests/test_schema.py's pending-marker guard has something to check. Keeping this synthetic rather than testing refusal against the real record is deliberate: a guard that depends on real data staying broken stops guarding the moment the curator fixes it, which is exactly what happened to five tests when the titles arrived. Everything else matches the loadable twin, so the two differ ONLY in what is owed.",
+  "accession": "SYNTHETIC-0002",
+  "file": "SYNTHETIC_GlyGlyKSites.txt",
+  "content_hash": "sha256:b89cf8b4c0c012cf15ace991f84766592e4a94dd97da42372a758396138f2cab",
+  "project": {
+    "title": null
+  },
+  "experiment": {
+    "title": null,
+    "modality": "digly_proteomics",
+    "organism_taxid": 9606
+  },
+  "pending": {
+    "project.title": "IDENTIFYING (ONTOLOGY.md §3). Supplying or later changing it re-mints the Project id, the Experiment id beneath it, and every Sample id beneath that. Not a free-text label.",
+    "experiment.title": "IDENTIFYING (ONTOLOGY.md §3), alongside modality and organism_taxid. Supplying or later changing it re-mints this Experiment's id and every Sample id anchored to it."
+  },
+  "search_engine": "maxquant",
+  "search_engine_version": "1.5.5.1",
+  "acquisition_mode": "dda",
+  "instrument": "Q Exactive HF",
+  "basis": "publication_methods",
+  "confidence": "inferred",
+  "curated_by": null,
+  "curated_at": "2026-08-07",
+  "rationale": "Synthetic. Written to exercise the loader, not to describe an experiment anyone performed.",
+  "unresolved": [
+    "Nothing. A record with an open question does not belong in a success-path fixture — the refusal path is tested against the real record instead."
+  ],
+  "contrasts_of_interest": [
+    {
+      "id": "treated_vs_untreated",
+      "numerator": "treated",
+      "denominator": "untreated",
+      "numerator_samples": [
+        "Intensity TREAT_1",
+        "Intensity TREAT_2"
+      ],
+      "denominator_samples": [
+        "Intensity CTRL_1",
+        "Intensity CTRL_2"
+      ],
+      "note": "Materialised by the loader as a Contrast node anchored on this record's Experiment (ADR-0027, built under ADR-0029, which makes the loader the only Contrast minter); its arms are declared below by mapping key and materialised as NUMERATOR_SAMPLE / DENOMINATOR_SAMPLE edges (ADR-0038 D1, D4). Corrected 2026-10-08: this note said the contrast was deliberately not materialised and that the adapter constructed it inline, which stopped being true when ADR-0029 built ADR-0027."
+    }
+  ],
+  "mapping": {
+    "Intensity CTRL_1": {
+      "genotype": "WT",
+      "treatment": "none",
+      "timepoint_h": 48,
+      "replicate": 1,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    },
+    "Intensity CTRL_2": {
+      "genotype": "WT",
+      "treatment": "none",
+      "timepoint_h": 48,
+      "replicate": 2,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    },
+    "Intensity TREAT_1": {
+      "genotype": "WT",
+      "treatment": "synthetic_treatment",
+      "timepoint_h": 48,
+      "replicate": 1,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    },
+    "Intensity TREAT_2": {
+      "genotype": "WT",
+      "treatment": "synthetic_treatment",
+      "timepoint_h": 48,
+      "replicate": 2,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    }
+  }
+}

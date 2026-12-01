@@ -1,0 +1,68 @@
+# Source data — never committed. Deposits are fetched from PRIDE by the source
+# fetchers, and the graph is derived from them. Curation records ARE committed,
+# because they are the one thing that cannot be regenerated.
+*.raw
+*.mzML
+*.mzTab
+*.fasta
+*.fa
+*GlyGly*Sites.txt
+*proteinGroups.txt
+*evidence.txt
+report.tsv
+report.parquet
+*.pg_matrix.tsv
+data/raw/
+data/downloads/
+
+# Local stores — rebuildable from raw plus curation
+*.kuzu/
+*.duckdb
+*.parquet
+.bzk/
+~/.exputeub/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.uv/
+build/
+dist/
+
+.ipynb_checkpoints/
+
+# Testing and tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+*.key
+credentials.json
+
+# Archives — usually accidental browser downloads
+*.zip
+*.tar.gz
+
+# Local scratch
+.scratch/
+.claude/
+notes/
+data/frame/200
+data/frame/probe*.py
+data/frame/probe_v*.json
+audit-out*/
+audit-*.log

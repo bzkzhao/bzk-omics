@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "note": "SYNTHETIC — not a real deposit, not a curation of one. This exists so the loader's success path can be tested while data/curation/curation_PXD018299.json is still incomplete (HANDOFF.md §8: both titles, and the timepoint on the unstimulated arms, are the curator's to supply). Nothing here may be copied into data/curation/. `accession` is deliberately not a PXD accession and `file` is deliberately not a deposit filename, so this record can never be mistaken for one or picked up by the deposit-digest guard. `content_hash` is real and verifiable: it is sha256(b'exputeub synthetic curation fixture'). Four samples rather than twelve — enough to exercise two conditions, two replicates, the PERFORMED_ON / PRODUCED / SAMPLE_GENERATED_BY edges and id distinctness, while staying readable.",
+  "accession": "SYNTHETIC-0001",
+  "file": "SYNTHETIC_GlyGlyKSites.txt",
+  "content_hash": "sha256:b89cf8b4c0c012cf15ace991f84766592e4a94dd97da42372a758396138f2cab",
+  "project": {
+    "title": "Synthetic loader fixture project"
+  },
+  "experiment": {
+    "title": "Synthetic loader fixture experiment",
+    "modality": "digly_proteomics",
+    "organism_taxid": 9606
+  },
+  "search_engine": "maxquant",
+  "search_engine_version": "1.5.5.1",
+  "acquisition_mode": "dda",
+  "instrument": "Q Exactive HF",
+  "basis": "publication_methods",
+  "confidence": "inferred",
+  "curated_by": null,
+  "curated_at": "2026-08-07",
+  "rationale": "Synthetic. Written to exercise the loader, not to describe an experiment anyone performed.",
+  "unresolved": [
+    "Nothing. A record with an open question does not belong in a success-path fixture — the refusal path is tested against the real record instead."
+  ],
+  "contrasts_of_interest": [
+    {
+      "id": "treated_vs_untreated",
+      "numerator": "treated",
+      "denominator": "untreated",
+      "numerator_samples": [
+        "Intensity TREAT_1",
+        "Intensity TREAT_2"
+      ],
+      "denominator_samples": [
+        "Intensity CTRL_1",
+        "Intensity CTRL_2"
+      ],
+      "note": "Materialised by the loader as a Contrast node anchored on this record's Experiment (ADR-0027, built under ADR-0029, which makes the loader the only Contrast minter); its arms are declared below by mapping key and materialised as NUMERATOR_SAMPLE / DENOMINATOR_SAMPLE edges (ADR-0038 D1, D4). Corrected 2026-10-08: this note said the contrast was deliberately not materialised and that the adapter constructed it inline, which stopped being true when ADR-0029 built ADR-0027."
+    }
+  ],
+  "mapping": {
+    "Intensity CTRL_1": {
+      "genotype": "WT",
+      "treatment": "none",
+      "timepoint_h": 48,
+      "replicate": 1,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    },
+    "Intensity CTRL_2": {
+      "genotype": "WT",
+      "treatment": "none",
+      "timepoint_h": 48,
+      "replicate": 2,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    },
+    "Intensity TREAT_1": {
+      "genotype": "WT",
+      "treatment": "synthetic_treatment",
+      "timepoint_h": 48,
+      "replicate": 1,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    },
+    "Intensity TREAT_2": {
+      "genotype": "WT",
+      "treatment": "synthetic_treatment",
+      "timepoint_h": 48,
+      "replicate": 2,
+      "replicate_type": "biological",
+      "source_type": "cell_line",
+      "cell_line": "HAP1",
+      "organism_taxid": 9606
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[project]
+name = "exputeub"
+version = "0.1.0"
+description = "Local-first evidence graph for post-translational modification proteomics"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "kuzu==0.11.3",       # exact pin mandatory — pre-1.0, minor releases change behaviour
+    "duckdb==1.5.5",
+    "polars==1.43.2",
+    "requests==2.34.2",
+    "scipy==1.18.0",
+    "numpy==2.5.1",
+    "streamlit==1.61.1",  # output interface
+]
+
+[dependency-groups]
+dev = [
+    # Dev-only, and deliberately so. The 12-of-14 baseline was measured in pandas, so
+    # `bzk/sources/pxd018299_baseline.py` transcribes it in pandas; the platform's own quantitative
+    # layer is polars + DuckDB. Pinned because it otherwise arrives transitively via streamlit,
+    # which would leave the fixture's numbers resting on whatever version resolution picks.
+    "pandas==3.0.5",
+    "pytest==9.1.1",
+    "pytest-cov==7.1.0",
+    "ruff==0.16.1",
+    "mypy==2.3.0",
+    "types-requests==2.33.0.20260712",
+    "openpyxl==3.1.5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bzk"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint.isort]
+known-first-party = ["bzk"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.mypy.overrides]]
+# None of these four ship type information. `pandas` and `scipy` join `kuzu` here when
+# `bzk/sources/pxd018299_baseline.py` imports them; the alternative — pinning `pandas-stubs` and
+# `scipy-stubs` — adds two more version-coupled pins to type-check one transcription module.
+module = ["kuzu.*", "pandas.*", "scipy.*", "openpyxl.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
