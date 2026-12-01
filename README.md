@@ -6,6 +6,8 @@ NEDD8 and ISG15 until knockout, mutant or interactome evidence resolves it, and 
 back to the deposited file, the search parameters and the curation record that reconstructed the
 experimental design.
 
+The repo link will be refurbished to **https://github.com/bzkzhao/exputeUb** on 1st January, 2027.
+
 ## Install
 
 Requires Python 3.12 and [uv](https://docs.astral.sh/uv/).
